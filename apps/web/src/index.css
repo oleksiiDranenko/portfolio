@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+/*
+ * react-social-icons draws an absolutely positioned SVG that fills its box.
+ * HeroUI's `.button svg` rule resizes and offsets every SVG inside a button,
+ * which shrinks and shifts these icons, so let them fill their box again.
+ */
+.button .social-icon .social-svg {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+/* The GitHub mark only covers the middle half of its 64x64 box; enlarge it
+   so it is the same size as the other (circle-backed) social icons. */
+.social-icon--mark .social-svg {
+  transform: scale(2);
+}

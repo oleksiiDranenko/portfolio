@@ -6,6 +6,12 @@ import { defineConfig } from "vite"
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  server: {
+    port: 8080,
+  },
+  preview: {
+    port: 8080,
+  },
   resolve: {
     alias: {
       "@": resolve(import.meta.dirname, "./src"),
