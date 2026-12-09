@@ -16,7 +16,7 @@ export function Page({
   children: ReactNode
 }) {
   return (
-    <div className="mx-auto max-w-6xl px-6 pt-16 pb-16 sm:pt-24">
+    <div className="mx-auto max-w-6xl px-4 pt-16 pb-16 sm:px-6 sm:pt-24">
       {/* React 19 hoists this into <head>. */}
       <title>{title ? `${title} · ${NAME}` : `${NAME}, ${ROLE}`}</title>
       {children}
