@@ -21,24 +21,38 @@ const PROFILES = [
   { href: SOCIALS.linkedin, label: "LinkedIn", network: "linkedin" },
 ]
 
-/** GitHub and LinkedIn as labelled link buttons. */
-export function SocialLinks() {
-  return PROFILES.map(({ href, label, ...icon }) => (
-    <a
-      key={label}
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className={buttonVariants({ variant: "tertiary", size: "lg" })}
-    >
-      {/* Rendered as a span: the surrounding <a> is the link. */}
-      <SocialIcon
-        as="span"
-        {...icon}
-        aria-hidden
-        style={{ width: 20, height: 20 }}
-      />
-      {label}
-    </a>
-  ))
+const ICON_SIZE = { sm: 18, lg: 24 } as const
+
+/**
+ * GitHub and LinkedIn as icon-only links: `sm` matches the theme toggle,
+ * `lg` matches the hero's large buttons.
+ */
+export function SocialLinks({ size = "sm" }: { size?: "sm" | "lg" }) {
+  return (
+    <>
+      {PROFILES.map(({ href, label, ...icon }) => (
+        <a
+          key={label}
+          href={href}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={label}
+          title={label}
+          className={buttonVariants({
+            variant: "tertiary",
+            size,
+            isIconOnly: true,
+          })}
+        >
+          {/* Rendered as a span: the surrounding <a> is the link. */}
+          <SocialIcon
+            as="span"
+            {...icon}
+            aria-hidden
+            style={{ width: ICON_SIZE[size], height: ICON_SIZE[size] }}
+          />
+        </a>
+      ))}
+    </>
+  )
 }

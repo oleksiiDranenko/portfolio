@@ -1,5 +1,5 @@
 import { Button, Tooltip } from "@heroui/react"
-import { CheckIcon, MailIcon } from "lucide-react"
+import { CheckIcon, CopyIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 
 import { EMAIL } from "@/lib/constants"
@@ -7,11 +7,12 @@ import { EMAIL } from "@/lib/constants"
 const RESET_AFTER_MS = 2000
 
 /**
- * The email address as a button styled like the profile links next to it.
+ * The email address as a tertiary button next to Download CV.
  * Pressing it copies the address; only the icon changes, so the button keeps
- * its width.
+ * its width. `className` sizes the button (the hero makes it full width on
+ * phones).
  */
-export function CopyEmailButton() {
+export function CopyEmailButton({ className }: { className?: string }) {
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
@@ -37,10 +38,11 @@ export function CopyEmailButton() {
         <Button
           variant="tertiary"
           size="lg"
+          className={className}
           onPress={copy}
           aria-label={`Copy email address ${EMAIL}`}
         >
-          {copied ? <CheckIcon aria-hidden /> : <MailIcon aria-hidden />}
+          {copied ? <CheckIcon aria-hidden /> : <CopyIcon aria-hidden />}
           {EMAIL}
         </Button>
         <Tooltip.Content>Copy to clipboard</Tooltip.Content>
